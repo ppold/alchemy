@@ -1,0 +1,34 @@
+import {
+  getDefaultConfigPath,
+  getDefaultPersistPath,
+  validateConfigPath,
+  validatePersistPath,
+} from "../miniflare/paths.ts";
+
+interface SolidStartCloudflareOptions {
+  nodeCompat?: boolean;
+  dev?: {
+    configPath?: string;
+    persistDir?: string;
+  };
+}
+
+const alchemy = (
+  options: Partial<SolidStartCloudflareOptions> = {},
+): SolidStartCloudflareOptions => {
+  return {
+    nodeCompat: true,
+    dev: {
+      configPath: validateConfigPath(
+        options.dev?.configPath ?? getDefaultConfigPath(),
+      ),
+      persistDir: validatePersistPath(
+        options.dev?.persistDir ?? getDefaultPersistPath(),
+      ),
+      ...options.dev,
+    },
+    ...options,
+  };
+};
+
+export default alchemy;

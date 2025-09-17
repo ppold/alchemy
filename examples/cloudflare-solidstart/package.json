@@ -1,0 +1,24 @@
+{
+  "name": "cloudflare-solidstart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vinxi build",
+    "deploy": "alchemy deploy --env-file ../../.env",
+    "destroy": "alchemy destroy --env-file ../../.env",
+    "dev": "alchemy dev --env-file ../../.env",
+    "start": "vinxi start"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.15.3",
+    "@solidjs/start": "^1.0.11",
+    "solid-js": "^1.9.3",
+    "vinxi": "^0.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "alchemy": "workspace:*",
+    "cloudflare": "^4.2.0",
+    "typescript": "catalog:"
+  }
+}
