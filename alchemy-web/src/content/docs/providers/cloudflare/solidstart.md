@@ -5,6 +5,38 @@ description: Learn how to deploy SolidStart applications to Cloudflare Workers u
 
 Deploy a SolidStart application to Cloudflare Workers with automatically configured defaults.
 
+## Configuration
+
+In your `app.config.ts`, use the alchemy plugin to enable Cloudflare development features:
+
+```ts
+import { defineConfig } from "@solidjs/start/config";
+import alchemy from "alchemy/cloudflare/solidstart";
+
+export default defineConfig({
+  server: {
+    preset: "cloudflare_module",
+    cloudflare: {
+      nodeCompat: true,
+    },
+    compatibilityDate: "2024-09-19",
+  },
+  vite: {
+    plugins: [alchemy()],
+    build: {
+      rollupOptions: {
+        external: ["cloudflare:workers"],
+      },
+    },
+  },
+});
+```
+
+The alchemy plugin configures:
+- Cloudflare bindings access during development
+- Miniflare integration for local testing
+- Proper Node.js compatibility settings
+
 ## Minimal Example
 
 ```ts

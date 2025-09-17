@@ -1,5 +1,5 @@
 import { defineConfig } from "@solidjs/start/config";
-import alchemy from "alchemy/cloudflare/solidstart/plugin";
+import alchemy from "alchemy/cloudflare/solidstart";
 
 export default defineConfig({
   server: {

@@ -76,7 +76,7 @@
       "bun": "./src/cloudflare/sveltekit/plugin.ts",
       "import": "./lib/cloudflare/sveltekit/plugin.js"
     },
-    "./cloudflare/solidstart/plugin": {
+    "./cloudflare/solidstart": {
       "bun": "./src/cloudflare/solidstart/plugin.ts",
       "import": "./lib/cloudflare/solidstart/plugin.js"
     },
